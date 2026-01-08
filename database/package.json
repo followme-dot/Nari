@@ -1,0 +1,28 @@
+{
+  "name": "nardiha-database",
+  "version": "1.0.0",
+  "description": "Nardiha Genesis Realms - Database migrations and seeds",
+  "scripts": {
+    "db:migrate": "prisma migrate deploy",
+    "db:migrate:dev": "prisma migrate dev",
+    "db:migrate:reset": "prisma migrate reset",
+    "db:seed": "prisma db seed",
+    "db:studio": "prisma studio",
+    "db:generate": "prisma generate",
+    "db:push": "prisma db push",
+    "db:pull": "prisma db pull",
+    "setup": "npm run db:migrate && npm run db:seed",
+    "setup:sql": "node scripts/run-migrations.js"
+  },
+  "prisma": {
+    "schema": "prisma/schema.prisma",
+    "seed": "node seeds/prisma-seed.js"
+  },
+  "dependencies": {
+    "@prisma/client": "^5.7.0"
+  },
+  "devDependencies": {
+    "prisma": "^5.7.0",
+    "dotenv": "^16.3.1"
+  }
+}
